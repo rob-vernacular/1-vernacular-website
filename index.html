@@ -38,7 +38,7 @@
 <header class="top">
   <a href="#home" class="wm"><span class="lat">VERNACULAR</span><span class="ar" lang="ar">عامّية</span></a>
   <nav aria-label="Sections">
-    <a href="#work">What we do</a><a href="#corridor">Corridor</a><a href="#crew">Crew</a><a href="#coffee" class="cta">Coffee</a>
+    <a href="#work">What we do</a><a href="#corridor">Corridor</a><a href="#crew">Cities</a><a href="#coffee" class="cta">Coffee</a>
   </nav>
 </header>
 
@@ -59,7 +59,7 @@
   <div class="ln"></div>
   <div class="below">
     <p class="sub">Rooted in the Gulf. Built for anywhere.</p>
-    <p class="mono muted">Brand, strategy, social and culture. Senior people only. Dubai // Hamburg // Addis Ababa</p>
+    <p class="mono muted">Brand, strategy, social and culture. Senior people only.<br>Dubai // Hamburg // Addis Ababa</p>
   </div>
   <p class="mono credit">Photo Marios Gkortsilas // Unsplash</p>
 </section>
@@ -76,17 +76,18 @@
   </div>
 </section>
 
-<section id="walk" class="walk" aria-label="Field notes, a walk to the water">
-  <div class="pin">
-    <div class="walkhead">
-      <p class="mono kicker">Field notes</p>
-      <h2>A walk to the water.</h2>
-      <p class="mono muted">Dune to sea, the way the city sits on the ground.</p>
-    </div>
-    <div class="track" id="track"></div>
-    <div class="wline"></div>
-    <div class="wprog"><i id="wbar"></i></div>
+<section id="notes" class="notes" aria-label="Field notes map">
+  <div class="nhead">
+    <p class="mono kicker">Field notes</p>
+    <h2>Where we work.</h2>
+    <p class="mono muted">Dubai, from the dunes to the water. Real ground, the line moves with the tide. Point at a place.</p>
   </div>
+  <div class="map" id="map">
+    <canvas id="plan" aria-label="Contour plan of the Dubai coast, the waterline moving with the tide"></canvas>
+    <div id="pins"></div>
+    <figure class="peek" id="peek" aria-live="polite"></figure>
+  </div>
+  <p class="mono muted cap">Frames are Unsplash stand-ins until our own shoot. Land every 10 m, sea floor every 2 m.</p>
 </section>
 
 <section id="corridor" class="corr" aria-label="The corridor">
@@ -121,21 +122,17 @@
   </div>
 </section>
 
-<section id="crew" class="crew">
+<section id="crew" class="cities">
   <div class="in">
-    <p class="mono kicker">Crew</p>
-    <h2>Nobody junior on your account.</h2>
-    <div class="board" role="table" aria-label="Crew manifest">
-      <div class="bh mono" role="row"><span role="columnheader">Crew</span><span role="columnheader">Role</span><span role="columnheader">Base</span><span role="columnheader">Status</span></div>
-      <div id="rowsb"></div>
-    </div>
-    <p class="mono muted note">A small senior core that owns every brief, crewed by specialists we call in by skill, by market and by scale. Released when it ships.</p>
+    <p class="mono kicker">Three cities // one crew</p>
+    <h2>Ideas in Dubai. Delivery in Addis. Backbone in Hamburg.</h2>
+    <p class="lead">Led by Robert Bock. Every brief runs through all three, so the Gulf gets the work, Africa gets the craft and Europe keeps it honest.</p>
   </div>
-</section>
-
-<section id="coast" class="coast" aria-label="Dubai coast">
-  <canvas id="plan" aria-label="Contour plan of the Dubai coast, the waterline moving with the tide"></canvas>
-  <div class="cl"><p class="mono">Dubai coast // land every 10 m, sea floor every 2 m // the line moves with the tide</p></div>
+  <div class="cgrid" id="cgrid"></div>
+  <div class="in bench">
+    <div class="bench-h"><div><p class="mono kicker">The bench</p><h3><span id="benchN">20+</span> senior specialists, on call.</h3></div><p>Called in when a brief needs them, sized to the job, released when it ships. One team stays accountable for the result.</p></div>
+    <div class="bench-g" id="bench" aria-label="Disciplines on the bench"></div>
+  </div>
 </section>
 
 <section id="coffee" class="coffee">
@@ -144,8 +141,7 @@
     <h2 class="cof">Coffee?</h2>
     <a class="mail" href="mailto:coffee@vernacular.cc">coffee@vernacular.cc</a>
     <p class="lead">Dubai, Hamburg or Addis. Or a call, if the coffee has to wait.</p>
-    <div class="clocks" id="clocks"></div>
-    <p class="mono"><a href="https://www.linkedin.com/in/robbock/">Robert Bock on LinkedIn →</a></p>
+        <p class="mono"><a href="https://www.linkedin.com/in/robbock/">Robert Bock on LinkedIn →</a></p>
   </div>
 </section>
 
