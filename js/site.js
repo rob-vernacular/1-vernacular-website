@@ -11,23 +11,26 @@ const disc=[
   ['SOCIAL','Always on, in the dialect people actually type.','Made by people who live here.'],
   ['CULTURE','Ramadan rhythm, majlis manners, the unwritten rules.','We write them down before you launch.']
 ];
-const walk=[
-  ['v10','Sand','Dunes and ghaf','m_oros'],['v02','Road','Sand over road','Eslam Tawakol'],['v05','Wall','Wind tower, Al Fahidi','Rushikesh Patil'],
-  ['v07','Street','Street at night','Mubaris Nendukanni'],['v08','Coffee','Dallah','yaz00ne alani'],['v04','Creek','Dubai Creek','Nick Fewings'],
-  ['v03','Abra','Abra station, Dubai Creek','Karthik Thoguluva'],['v01','Water','Waterline','Linus Nylund']
+const pinsD=[
+  ['JBR beach',25.078,55.133,[['v01','Waterline','Linus Nylund']]],
+  ['Jumeirah',25.205,55.238,[['v11','Lifeguard tower','Aleksandr Artiushenko']]],
+  ['Old Dubai',25.2637,55.2972,[['v05','Wind tower, Al Fahidi','Rushikesh Patil'],['v04','Dubai Creek','Nick Fewings'],['v03','Abra station','Karthik Thoguluva']]],
+  ['Deira',25.287,55.333,[['v07','Street at night','Mubaris Nendukanni'],['v08','Dallah','yaz00ne alani']]],
+  ['Al Qudra',24.83,55.37,[['v10','Dunes and ghaf','m_oros']]],
+  ['Desert road',24.95,55.55,[['v02','Sand over road','Eslam Tawakol']]]
 ];
-const crew=[
-  ['ROBERT BOCK','PRINCIPAL // ECD','DXB','AT THE TABLE'],
-  ['LEAD 01','SOCIAL + DIGITAL','DXB','ON BOARD'],
-  ['LEAD 02','WEB + ENGINEERING','ADD','ON BOARD'],
-  ['LEAD 03','CREATIVE + DESIGN','HAM','ON BOARD'],
-  ['THE BENCH','20+ SPECIALISTS','ALL','ON CALL']
+const citiesD=[
+  {k:'dubai',n:'Dubai',r:'Creative hub',d:'Creative direction, social and digital, the client side. Where the work is pitched, shaped and launched.',c:'25.20°N 55.27°E',e:'5 m',tz:'Asia/Dubai',lv:0,step:10,col:'tide'},
+  {k:'addis',n:'Addis Ababa',r:'Delivery engine',d:'Production, web and engineering, design at scale. Home of Studio 2355, our sister studio.',c:'9.03°N 38.74°E',e:'2,355 m',tz:'Africa/Addis_Ababa',lv:2355,step:50,col:'signal'},
+  {k:'hamburg',n:'Hamburg',r:'Strategic backbone',d:'Strategy, research and planning. European rigour on every brief, before a single pixel moves.',c:'53.55°N 9.99°E',e:'6 m',tz:'Europe/Berlin',lv:1,step:5,col:'tide'}
 ];
+const BENCH=['Film and photography','Motion and 3D','Naming and copy','Strategy and research','Product and UX','Front-end engineering','Back end and data','Sound and music','Illustration','Type design','Arabic and localisation','Print and production','Objects and packaging','Spatial and retail','PR and culture','Government relations','Performance media','CRM and lifecycle','Editorial and content','AI pipelines','Events and activation','Interiors','Board and investor decks','Executive search'];
 $('disc').innerHTML=disc.map(d=>`<div class="d"><p class="desc"><b>${d[1]}</b>${d[2]}</p><div class="word">${d[0]}</div><div class="refl" aria-hidden="true">${d[0]}</div><i class="ln"></i></div>`).join('');
-$('track').innerHTML=$('track').innerHTML+walk.map(w=>`<figure class="fr"><img src="assets/img/${w[0]}.jpg" alt="${w[2]}"><b>${w[1]}</b><figcaption>${w[2]} // ${w[3]} // Unsplash</figcaption></figure>`).join('')+'<div class="wend"><b>0 m</b><p class="mono muted">Sea level. Where we work.</p></div>';
-const head=document.querySelector('.walkhead');$('track').prepend(head);
-const flap=s=>s.split(' ').map(w=>`<span class="wd">${[...w].map(c=>`<i class="f" data-c="${c}">${c}</i>`).join('')}</span>`).join('');
-$('rowsb').innerHTML=crew.map(r=>`<div class="br" role="row">${r.map(c=>`<span role="cell" aria-label="${c}">${flap(c)}</span>`).join('')}</div>`).join('');
+$('cgrid').innerHTML=citiesD.map((c,i)=>`<article class="city"><canvas id="cm${i}" aria-label="Contour map of ${c.n}"></canvas><div class="cbody"><p class="mono kicker">${c.c} // ${c.e}</p><h3>${c.n}</h3><p class="role">${c.r}</p><p>${c.d}</p><p class="mono clock"><span>Local time</span><b id="ck${i}">--:--</b></p></div></article>`).join('');
+$('bench').innerHTML=BENCH.map(b=>`<div><b>${b}</b><span class="mono">On call</span></div>`).join('');
+$('benchN').textContent=`${BENCH.length-4}+`;
+{const cells=[...document.querySelectorAll('#bench div')];let on=[];if(!reduce)setInterval(()=>{const r=(Math.random()*cells.length)|0;on.push(r);if(on.length>4){const o=on.shift();cells[o].classList.remove('on');cells[o].lastChild.textContent='On call'}cells[r].classList.add('on');cells[r].lastChild.textContent='On a brief'},700)}
+$('pins').innerHTML=pinsD.map((p,i)=>`<button type="button" class="mp" data-i="${i}" aria-label="${p[0]}: ${p[3].map(f=>f[1]).join(', ')}"><i></i><span class="mono">${p[0]}</span></button>`).join('');
 
 /* kinetic: discipline words slide and breathe with scroll */
 const rowsD=[...document.querySelectorAll('.d')];
@@ -40,15 +43,6 @@ function kin(){
     r.style.setProperty('--w',(reduce?125:125-Math.abs(p)*55).toFixed(1));
     r.style.setProperty('--l',(reduce?1:Math.max(0,1-Math.max(0,p)*1.2)).toFixed(3));
   });
-}
-
-/* pinned walk */
-const walkS=$('walk'),track=$('track');
-function walkGo(){
-  const r=walkS.getBoundingClientRect(),span=walkS.offsetHeight-innerHeight;
-  const p=Math.max(0,Math.min(1,-r.top/span));
-  const dist=track.scrollWidth-walkS.querySelector('.pin').clientWidth;
-  track.style.transform=`translateX(${-p*Math.max(0,dist)}px)`;$('wbar').style.width=(p*100)+'%';
 }
 
 /* pinned corridor */
@@ -111,14 +105,16 @@ function iso(g,lv){
 function fit(cv){const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.max(1,Math.round(r.width*dpr));cv.height=Math.max(1,Math.round(r.height*dpr));const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return[x,r.width,r.height]}
 function sample(g,lat,lon){const[n,w,s,e]=g.bbox;const fx=(lon-w)/(e-w)*(g.w-1),fy=(n-lat)/(n-s)*(g.h-1);const i=Math.max(0,Math.min(g.w-2,Math.floor(fx))),j=Math.max(0,Math.min(g.h-2,Math.floor(fy))),u=fx-i,v=fy-j,z=g.z,W=g.w;return z[j*W+i]*(1-u)*(1-v)+z[j*W+i+1]*u*(1-v)+z[(j+1)*W+i]*(1-u)*v+z[(j+1)*W+i+1]*u*v}
 
-function plan(cv,g,sea){
+function plan(cv,g,sea,o={}){
   const[x,W,H]=fit(cv);
   const sc=Math.max(W/g.w,H/g.h),ox=(W-g.w*sc)/2,oy=(H-g.h*sc)/2;
   x.drawImage(raster(g,sea),ox,oy,g.w*sc,g.h*sc);
   const draw=(lv,col,lw)=>{x.strokeStyle=col;x.lineWidth=lw;x.beginPath();for(const[a,b]of iso(g,lv)){x.moveTo(ox+(a[0]+.5)*sc,oy+(a[1]+.5)*sc);x.lineTo(ox+(b[0]+.5)*sc,oy+(b[1]+.5)*sc)}x.stroke()};
-  for(let l=10;l<250;l+=10)draw(l+sea,'rgba(241,239,232,.34)',.7);
-  for(let l=-2;l>-14;l-=2)draw(l+sea,'rgba(20,194,176,.22)',.6);
-  draw(sea+.01,C.tide,2.5);
+  const st=o.step||10,lv=o.lv??0;let mx=0,mn=0;for(const v of g.z){if(v>mx)mx=v;if(v<mn)mn=v}
+  for(let l=Math.ceil(Math.max(0,mn)/st)*st+st;l<mx;l+=st)draw(l+sea,'rgba(241,239,232,.34)',.7);
+  for(let l=-2;l>Math.max(-14,mn);l-=2)draw(l+sea,'rgba(20,194,176,.22)',.6);
+  draw(lv+sea+.01,o.col||C.tide,o.lw||2.5);
+  return{ox,oy,sc};
 }
 function corridor(cv,arr,p=1){
   const[x,W,H]=fit(cv);
@@ -135,12 +131,15 @@ function corridor(cv,arr,p=1){
   x.fillStyle=C.chalk;x.beginPath();x.arc(X(n),Math.min(Y(arr[n]),base),5,0,7);x.fill();
   x.strokeStyle='rgba(241,239,232,.35)';x.setLineDash([3,4]);x.beginPath();x.moveTo(X(n),0);x.lineTo(X(n),H);x.stroke();x.setLineDash([]);
 }
-function drawAll(sea){if(!D)return;cp=-1;corrGo();plan($('plan'),D.dubai,sea)}
+let PT=null;
+function placePins(){if(!PT||!D)return;const g=D.dubai,[n,w,s,e]=g.bbox;document.querySelectorAll('.mp').forEach(b=>{const p=pinsD[+b.dataset.i];const gx=(p[2]-w)/(e-w)*(g.w-1)+.5,gy=(n-p[1])/(n-s)*(g.h-1)+.5;b.style.left=(PT.ox+gx*PT.sc)+'px';b.style.top=(PT.oy+gy*PT.sc)+'px'})}
+function drawCities(){citiesD.forEach((c,i)=>{const g=D[c.k];if(g)plan($('cm'+i),g,0,{lv:c.lv,step:c.step,col:C[c.col],lw:2})})}
+function drawAll(sea){if(!D)return;cp=-1;corrGo();PT=plan($('plan'),D.dubai,sea);placePins();drawCities()}
 
 /* tide: only while the coast is on screen */
 let sea=0,last=0,t0=performance.now(),vis=false;
-new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!reduce)requestAnimationFrame(tide)}).observe($('coast'));
-function tide(now){if(!vis||!D)return;if(now-last>160){last=now;sea=Math.sin((now-t0)/4000)*2;plan($('plan'),D.dubai,sea)}requestAnimationFrame(tide)}
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!reduce)requestAnimationFrame(tide)}).observe($('notes'));
+function tide(now){if(!vis||!D)return;if(now-last>160){last=now;sea=Math.sin((now-t0)/4000)*2;PT=plan($('plan'),D.dubai,sea)}requestAnimationFrame(tide)}
 
 const ro=new ResizeObserver(()=>drawAll(sea));
 fetch('assets/data/gulf.json').then(r=>r.json()).then(j=>{D=j;$('k0').textContent=Math.round(elevAt(0));drawAll(0);gauge();ro.observe(document.body);if(vis&&!reduce)requestAnimationFrame(tide)});
@@ -149,22 +148,24 @@ document.fonts&&document.fonts.ready.then(()=>drawAll(sea));
 /* sister: lines draw in */
 new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in-view')),{threshold:.35}).observe(document.querySelector('.sister'));
 
-/* split-flap crew board */
-const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/';
-new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;o.disconnect();if(reduce)return;
-  document.querySelectorAll('.f[data-c]').forEach((f,i)=>{const c=f.dataset.c;let k=0;const n=6+(i%9)+Math.floor(i/14)*2;
-    const t=setInterval(()=>{f.textContent=++k>=n?c:AB[(Math.random()*AB.length)|0];if(k>=n)clearInterval(t)},55)})
-}),{threshold:.3}).observe($('rowsb'));
+/* map pins */
+const peek=$('peek'),map=$('map');
+function show(i,btn){const p=pinsD[i];peek.style.setProperty('--n',p[3].length);
+  peek.innerHTML=`<div class="pk">${p[3].map(f=>`<img src="assets/img/${f[0]}.jpg" alt="${f[1]}">`).join('')}</div><figcaption class="mono">${p[0]} // ${p[3].map(f=>`${f[1]}, ${f[2]}`).join(' // ')} // Unsplash</figcaption>`;
+  const r=btn.getBoundingClientRect(),m=map.getBoundingClientRect();const x=r.left-m.left,y=r.top-m.top;
+  peek.style.left=Math.min(m.width-peek.offsetWidth-8,Math.max(8,x+(x>m.width/2?-peek.offsetWidth-18:18)))+'px';
+  peek.style.top=Math.min(m.height-peek.offsetHeight-8,Math.max(8,y-peek.offsetHeight/2))+'px';
+  peek.classList.add('on');document.querySelectorAll('.mp').forEach(b=>b.classList.toggle('on',b===btn))}
+document.querySelectorAll('.mp').forEach(b=>{const i=+b.dataset.i;b.addEventListener('mouseenter',()=>show(i,b));b.addEventListener('focus',()=>show(i,b));b.addEventListener('click',()=>show(i,b))});
+map.addEventListener('mouseleave',()=>{peek.classList.remove('on');document.querySelectorAll('.mp').forEach(b=>b.classList.remove('on'))});
 
 /* city clocks */
-const cities=[['Dubai','Asia/Dubai'],['Hamburg','Europe/Berlin'],['Addis Ababa','Africa/Addis_Ababa']];
-$('clocks').innerHTML=cities.map((c,i)=>`<div><small>${c[0]}</small><b id="ck${i}">--:--</b></div>`).join('');
-function clocks(){const d=new Date();cities.forEach((c,i)=>{$('ck'+i).textContent=d.toLocaleTimeString('en-GB',{timeZone:c[1],hour:'2-digit',minute:'2-digit',second:'2-digit'})})}
+function clocks(){const d=new Date();citiesD.forEach((c,i)=>{$('ck'+i).textContent=d.toLocaleTimeString('en-GB',{timeZone:c.tz,hour:'2-digit',minute:'2-digit',second:'2-digit'})})}
 clocks();setInterval(clocks,1000);
 
 /* scroll loop */
 let tk2=false;
-function onScroll(){if(tk2)return;tk2=true;requestAnimationFrame(()=>{tk2=false;gauge();kin();walkGo();corrGo()})}
+function onScroll(){if(tk2)return;tk2=true;requestAnimationFrame(()=>{tk2=false;gauge();kin();corrGo()})}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 if(reduce)document.getElementById('rip')?.remove();
 }
