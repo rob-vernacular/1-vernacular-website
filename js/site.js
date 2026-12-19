@@ -11,13 +11,16 @@ const disc=[
   ['SOCIAL','Always on, in the dialect people actually type.','Made by people who live here.'],
   ['CULTURE','Ramadan rhythm, majlis manners, the unwritten rules.','We write them down before you launch.']
 ];
-const pinsD=[
-  ['JBR beach',25.078,55.133,[['v01','Waterline','Linus Nylund']]],
-  ['Jumeirah',25.205,55.238,[['v11','Lifeguard tower','Aleksandr Artiushenko']]],
-  ['Old Dubai',25.2637,55.2972,[['v05','Wind tower, Al Fahidi','Rushikesh Patil'],['v04','Dubai Creek','Nick Fewings'],['v03','Abra station','Karthik Thoguluva']]],
-  ['Deira',25.287,55.333,[['v07','Street at night','Mubaris Nendukanni'],['v08','Dallah','yaz00ne alani']]],
-  ['Al Qudra',24.83,55.37,[['v10','Dunes and ghaf','m_oros']]],
-  ['Desert road',24.95,55.55,[['v02','Sand over road','Eslam Tawakol']]]
+const placesD=[
+  ['Desert road',133,'24.95°N 55.55°E','v02','Sand over road','Eslam Tawakol'],
+  ['Al Qudra',98,'24.83°N 55.37°E','v10','Dunes and ghaf','m_oros'],
+  ['Al Fahidi',10,'25.26°N 55.30°E','v05','Wind tower','Rushikesh Patil'],
+  ['The Creek',6,'25.26°N 55.31°E','v04','Dubai Creek','Nick Fewings'],
+  ['Deira',5,'25.29°N 55.33°E','v07','Street at night','Mubaris Nendukanni'],
+  ['Coffee',5,'25.27°N 55.30°E','v08','Dallah','yaz00ne alani'],
+  ['Abra',2,'25.26°N 55.30°E','v03','Abra station','Karthik Thoguluva'],
+  ['Jumeirah',1,'25.21°N 55.24°E','v11','Lifeguard tower','Aleksandr Artiushenko'],
+  ['The water',0,'25.08°N 55.13°E','v01','Waterline','Linus Nylund']
 ];
 const citiesD=[
   {k:'dubai',n:'Dubai',r:'Creative hub',d:'Creative direction, social and digital, the client side. Where the work is pitched, shaped and launched.',c:'25.20°N 55.27°E',e:'5 m',tz:'Asia/Dubai',lv:0,step:10,col:'tide'},
@@ -30,7 +33,7 @@ $('cgrid').innerHTML=citiesD.map((c,i)=>`<article class="city"><canvas id="cm${i
 $('bench').innerHTML=BENCH.map(b=>`<div><b>${b}</b><span class="mono">On call</span></div>`).join('');
 $('benchN').textContent=`${BENCH.length-4}+`;
 {const cells=[...document.querySelectorAll('#bench div')];let on=[];if(!reduce)setInterval(()=>{const r=(Math.random()*cells.length)|0;on.push(r);if(on.length>4){const o=on.shift();cells[o].classList.remove('on');cells[o].lastChild.textContent='On call'}cells[r].classList.add('on');cells[r].lastChild.textContent='On a brief'},700)}
-$('pins').innerHTML=pinsD.map((p,i)=>`<button type="button" class="mp" data-i="${i}" aria-label="${p[0]}: ${p[3].map(f=>f[1]).join(', ')}"><i></i><span class="mono">${p[0]}</span></button>`).join('');
+$('plist').innerHTML=placesD.map((p,i)=>`<li data-i="${i}" tabindex="0"><span class="pm mono">${String(i+1).padStart(2,'0')}</span><span class="pn">${p[0]}</span><span class="pe mono"><b>${p[1]}</b> m</span><span class="pc mono">${p[2]}</span><img src="assets/img/${p[3]}.jpg" alt="${p[4]}, ${p[0]}" loading="lazy"><i class="pl"></i></li>`).join('');
 
 /* kinetic: discipline words slide and breathe with scroll */
 const rowsD=[...document.querySelectorAll('.d')];
@@ -118,46 +121,56 @@ function plan(cv,g,sea,o={}){
 }
 function corridor(cv,arr,p=1){
   const[x,W,H]=fit(cv);
-  const base=H*(1-.252),top=H*.46,mx=Math.max(...arr),mn=Math.min(0,...arr);
+  const base=H*(1-.252),top=H*.42,mx=Math.max(...arr),mn=Math.min(0,...arr);
   const up=(base-top)/mx,dn=Math.min((H-base-8)/(-mn||1),up*.6);
   const Y=v=>v>=0?base-v*up:base-v*dn,X=i=>i/(arr.length-1)*W;
   x.clearRect(0,0,W,H);x.fillStyle=C.abyss;x.fillRect(0,base,W,H-base);
-  const n=Math.max(1,Math.round(p*(arr.length-1)));
-  x.beginPath();x.moveTo(0,H);for(let i=0;i<=n;i++)x.lineTo(X(i),Y(arr[i]));x.lineTo(X(n),H);x.closePath();x.fillStyle='#0d242b';x.fill();
-  x.strokeStyle='rgba(241,239,232,.85)';x.lineWidth=1.4;x.beginPath();for(let i=0;i<=n;i++)i?x.lineTo(X(i),Y(arr[i])):x.moveTo(X(i),Y(arr[i]));x.stroke();
-  x.strokeStyle='rgba(241,239,232,.12)';x.beginPath();for(let i=n;i<arr.length;i++)i>n?x.lineTo(X(i),Y(arr[i])):x.moveTo(X(i),Y(arr[i]));x.stroke();
+  const n=Math.max(1,Math.round(p*(arr.length-1))),tx=X(n),ty=Y(arr[n]);
+  /* ghost: dotted, so the route ahead reads as not yet walked */
+  x.strokeStyle='rgba(241,239,232,.22)';x.lineWidth=1;x.setLineDash([2,6]);x.beginPath();for(let i=n;i<arr.length;i++)i>n?x.lineTo(X(i),Y(arr[i])):x.moveTo(X(i),Y(arr[i]));x.stroke();x.setLineDash([]);
+  /* walked ground: filled, orange high, tide low */
+  const gr=x.createLinearGradient(0,Y(mx),0,base);gr.addColorStop(0,'rgba(255,90,31,.55)');gr.addColorStop(.55,'rgba(255,90,31,.12)');gr.addColorStop(1,'rgba(20,194,176,.18)');
+  x.beginPath();x.moveTo(0,base);for(let i=0;i<=n;i++)x.lineTo(X(i),Math.min(Y(arr[i]),base));x.lineTo(tx,base);x.closePath();x.fillStyle=gr;x.fill();
+  x.strokeStyle=C.chalk;x.lineWidth=3;x.lineJoin='round';x.beginPath();for(let i=0;i<=n;i++)i?x.lineTo(X(i),Y(arr[i])):x.moveTo(X(i),Y(arr[i]));x.stroke();
   x.fillStyle=C.tide;x.fillRect(0,base-1.5,W,3);
   const l=Math.max(40,W*.07);x.fillStyle=C.signal;x.fillRect(0,Y(2355)-1.5,l,3);
-  x.fillStyle=C.chalk;x.beginPath();x.arc(X(n),Math.min(Y(arr[n]),base),5,0,7);x.fill();
-  x.strokeStyle='rgba(241,239,232,.35)';x.setLineDash([3,4]);x.beginPath();x.moveTo(X(n),0);x.lineTo(X(n),H);x.stroke();x.setLineDash([]);
+  /* walker: drop line to the waterline, ring, live height tag */
+  const my=Math.min(ty,base);
+  x.strokeStyle='rgba(241,239,232,.6)';x.lineWidth=1;x.beginPath();x.moveTo(tx,my);x.lineTo(tx,base);x.stroke();
+  x.fillStyle=C.carbon;x.beginPath();x.arc(tx,my,9,0,7);x.fill();x.strokeStyle=C.chalk;x.lineWidth=3;x.stroke();
+  x.fillStyle=p>.985?C.tide:C.chalk;x.beginPath();x.arc(tx,my,3.5,0,7);x.fill();
+  const v=p>.985?0:Math.max(0,Math.round(p<.03?2355:arr[n]));const t=v.toLocaleString('en')+' m';
+  x.font='500 14px "IBM Plex Mono",monospace';const tw=x.measureText(t).width+14,lx=Math.min(W-tw-4,Math.max(4,tx-tw/2)),ly=Math.max(8,my-40);
+  x.fillStyle=C.chalk;x.fillRect(lx,ly,tw,24);x.fillStyle=C.carbon;x.fillText(t,lx+7,ly+17);
 }
-let PT=null;
-function placePins(){if(!PT||!D)return;const g=D.dubai,[n,w,s,e]=g.bbox;document.querySelectorAll('.mp').forEach(b=>{const p=pinsD[+b.dataset.i];const gx=(p[2]-w)/(e-w)*(g.w-1)+.5,gy=(n-p[1])/(n-s)*(g.h-1)+.5;b.style.left=(PT.ox+gx*PT.sc)+'px';b.style.top=(PT.oy+gy*PT.sc)+'px'})}
 function drawCities(){citiesD.forEach((c,i)=>{const g=D[c.k];if(g)plan($('cm'+i),g,0,{lv:c.lv,step:c.step,col:C[c.col],lw:2})})}
-function drawAll(sea){if(!D)return;cp=-1;corrGo();PT=plan($('plan'),D.dubai,sea);placePins();drawCities()}
+function drawAll(){if(!D)return;cp=-1;corrGo();drawCities()}
 
-/* tide: only while the coast is on screen */
-let sea=0,last=0,t0=performance.now(),vis=false;
-new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!reduce)requestAnimationFrame(tide)}).observe($('notes'));
-function tide(now){if(!vis||!D)return;if(now-last>160){last=now;sea=Math.sin((now-t0)/4000)*2;PT=plan($('plan'),D.dubai,sea)}requestAnimationFrame(tide)}
-
-const ro=new ResizeObserver(()=>drawAll(sea));
-fetch('assets/data/gulf.json').then(r=>r.json()).then(j=>{D=j;$('k0').textContent=Math.round(elevAt(0));drawAll(0);gauge();ro.observe(document.body);if(vis&&!reduce)requestAnimationFrame(tide)});
-document.fonts&&document.fonts.ready.then(()=>drawAll(sea));
+const ro=new ResizeObserver(()=>drawAll());
+fetch('assets/data/gulf.json').then(r=>r.json()).then(j=>{D=j;$('k0').textContent=Math.round(elevAt(0));drawAll();gauge();ro.observe(document.body)});
+document.fonts&&document.fonts.ready.then(()=>drawAll());
 
 /* sister: lines draw in */
 new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in-view')),{threshold:.35}).observe(document.querySelector('.sister'));
 
-/* map pins */
-const peek=$('peek'),map=$('map');
-function show(i,btn){const p=pinsD[i];peek.style.setProperty('--n',p[3].length);
-  peek.innerHTML=`<div class="pk">${p[3].map(f=>`<img src="assets/img/${f[0]}.jpg" alt="${f[1]}">`).join('')}</div><figcaption class="mono">${p[0]} // ${p[3].map(f=>`${f[1]}, ${f[2]}`).join(' // ')} // Unsplash</figcaption>`;
-  const r=btn.getBoundingClientRect(),m=map.getBoundingClientRect();const x=r.left-m.left,y=r.top-m.top;
-  peek.style.left=Math.min(m.width-peek.offsetWidth-8,Math.max(8,x+(x>m.width/2?-peek.offsetWidth-18:18)))+'px';
-  peek.style.top=Math.min(m.height-peek.offsetHeight-8,Math.max(8,y-peek.offsetHeight/2))+'px';
-  peek.classList.add('on');document.querySelectorAll('.mp').forEach(b=>b.classList.toggle('on',b===btn))}
-document.querySelectorAll('.mp').forEach(b=>{const i=+b.dataset.i;b.addEventListener('mouseenter',()=>show(i,b));b.addEventListener('focus',()=>show(i,b));b.addEventListener('click',()=>show(i,b))});
-map.addEventListener('mouseleave',()=>{peek.classList.remove('on');document.querySelectorAll('.mp').forEach(b=>b.classList.remove('on'))});
+/* places: the photo follows the cursor */
+const fol=$('follow'),fimg=$('fimg'),fcap=$('fcap'),pl=$('plist');
+const hover=matchMedia('(hover:hover) and (pointer:fine)').matches;
+let fx=0,fy=0,tx2=0,ty2=0,cur=-1,fr=0;
+function pick(i){if(i===cur)return;cur=i;const p=placesD[i];
+  const im=new Image();im.src=`assets/img/${p[3]}.jpg`;im.alt='';fimg.appendChild(im);requestAnimationFrame(()=>im.classList.add('in'));
+  while(fimg.children.length>2)fimg.firstChild.remove();
+  fcap.textContent=`${p[4]} // ${p[5]} // Unsplash`;
+  pl.querySelectorAll('li').forEach(li=>li.classList.toggle('on',+li.dataset.i===i));fol.classList.add('on');pl.classList.add('act')}
+function off(){cur=-1;fol.classList.remove('on');pl.classList.remove('act');pl.querySelectorAll('li').forEach(li=>li.classList.remove('on'))}
+function follow(){fx+=(tx2-fx)*.18;fy+=(ty2-fy)*.18;const r=(tx2-fx)*.04;fol.style.transform=`translate3d(${fx}px,${fy}px,0) rotate(${Math.max(-6,Math.min(6,r))}deg)`;fr=fol.classList.contains('on')?requestAnimationFrame(follow):0}
+if(hover){
+  pl.addEventListener('mousemove',e=>{tx2=e.clientX+28;ty2=e.clientY-fol.offsetHeight/2;if(tx2+fol.offsetWidth>innerWidth-70)tx2=e.clientX-fol.offsetWidth-28;const li=e.target.closest('li');if(li){if(cur<0){fx=tx2;fy=ty2}pick(+li.dataset.i);if(!fr)fr=requestAnimationFrame(follow)}});
+  pl.addEventListener('mouseleave',off);
+  pl.querySelectorAll('li').forEach(li=>li.addEventListener('focus',()=>{const r=li.getBoundingClientRect();tx2=fx=Math.min(innerWidth-fol.offsetWidth-80,r.left+r.width*.55);ty2=fy=r.top+r.height/2-fol.offsetHeight/2;pick(+li.dataset.i);if(!fr)fr=requestAnimationFrame(follow)}));
+  pl.addEventListener('focusout',e=>{if(!pl.contains(e.relatedTarget))off()});
+  addEventListener('scroll',()=>{if(cur>=0&&!pl.matches(':hover'))off()},{passive:true});
+}
 
 /* city clocks */
 function clocks(){const d=new Date();citiesD.forEach((c,i)=>{$('ck'+i).textContent=d.toLocaleTimeString('en-GB',{timeZone:c.tz,hour:'2-digit',minute:'2-digit',second:'2-digit'})})}

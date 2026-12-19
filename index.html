@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -76,18 +76,14 @@
   </div>
 </section>
 
-<section id="notes" class="notes" aria-label="Field notes map">
+<section id="notes" class="notes" aria-label="Where we work">
   <div class="nhead">
-    <p class="mono kicker">Field notes</p>
+    <p class="mono kicker">Field notes // dunes to water</p>
     <h2>Where we work.</h2>
-    <p class="mono muted">Dubai, from the dunes to the water. Real ground, the line moves with the tide. Point at a place.</p>
   </div>
-  <div class="map" id="map">
-    <canvas id="plan" aria-label="Contour plan of the Dubai coast, the waterline moving with the tide"></canvas>
-    <div id="pins"></div>
-    <figure class="peek" id="peek" aria-live="polite"></figure>
-  </div>
-  <p class="mono muted cap">Frames are Unsplash stand-ins until our own shoot. Land every 10 m, sea floor every 2 m.</p>
+  <ol class="plist" id="plist"></ol>
+  <figure class="follow" id="follow" aria-hidden="true"><div class="fimg" id="fimg"></div><figcaption class="mono" id="fcap"></figcaption></figure>
+  <p class="mono muted cap">Real ground, real metres. Frames are Unsplash stand-ins until our own shoot.</p>
 </section>
 
 <section id="corridor" class="corr" aria-label="The corridor">
@@ -103,9 +99,9 @@
       <div><small>over</small><b id="rover">Addis Ababa</b></div>
     </div>
     <div class="claims">
-      <p data-at=".14"><b>Gulf into Africa.</b> Brands and capital going south, landing with a deck written for neither side. We rewrite it before it ships.</p>
-      <p data-at=".44"><b>Africa into the Gulf.</b> African brands arriving in Dubai, Riyadh, Doha. We know who to ask first, and who never to ask.</p>
-      <p data-at=".74"><b>One team, both ends.</b> We front the work in Dubai. Studio 2355 makes it in Addis Ababa. Four hours apart. Same standard.</p>
+      <p data-at=".04" data-n="01 / 03"><b>Gulf into Africa.</b> Brands and capital going south, landing with a deck written for neither side. We rewrite it before it ships.</p>
+      <p data-at=".44" data-n="02 / 03"><b>Africa into the Gulf.</b> African brands arriving in Dubai, Riyadh, Doha. We know who to ask first, and who never to ask.</p>
+      <p data-at=".74" data-n="03 / 03"><b>One team, both ends.</b> We front the work in Dubai. Studio 2355 makes it in Addis Ababa. Four hours apart. Same standard.</p>
     </div>
   </div>
 </section>
@@ -156,6 +152,6 @@
   </div>
 </footer>
 
-<script src="js/site.js"></script>
+<script src="js/site.js?v=4"></script>
 </body>
 </html>
