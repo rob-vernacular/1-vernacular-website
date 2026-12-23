@@ -8,7 +8,9 @@ let D=null;
 const disc=[
   ['BRAND','Names, identities and the story underneath.','Built in the Gulf, sound anywhere.'],
   ['STRATEGY','Where to play, what to say, who to say it to first.','Market entry with the culture already in the plan.'],
+  ['GROWTH','Performance, paid media and CRM, judged on revenue.','Creative that has to sell, tested in market.'],
   ['SOCIAL','Always on, in the dialect people actually type.','Made by people who live here.'],
+  ['BUILD','Web, apps and product, engineered in Addis.','Built by our sister studio. One team accountable.'],
   ['CULTURE','Ramadan rhythm, majlis manners, the unwritten rules.','We write them down before you launch.']
 ];
 const placesD=[
