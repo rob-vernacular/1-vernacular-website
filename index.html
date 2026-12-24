@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=6">
+<link rel="stylesheet" href="css/site.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
 <header class="top">
   <a href="#home" class="wm"><span class="lat">VERNACULAR</span><span class="ar" lang="ar">عامّية</span></a>
   <nav aria-label="Sections">
-    <a href="#work">What we do</a><a href="#corridor">Corridor</a><a href="#crew">Cities</a><a href="#coffee" class="cta">Coffee</a>
+    <a href="#work">What we do</a><a href="#machine">Machine</a><a href="#corridor">Corridor</a><a href="#crew">Cities</a><a href="#coffee" class="cta">Coffee</a>
   </nav>
 </header>
 
@@ -50,7 +50,13 @@
 <main id="main">
 
 <section id="home" class="hero">
-  <img src="assets/img/v12.jpg" alt="Dune at dusk" class="bg">
+  <div class="frames" id="frames">
+    <img class="fr on" srcset="assets/img/v12-900.webp 900w, assets/img/v12-1800.webp 1800w" sizes="100vw" src="assets/img/v12-1800.webp" width="1198" height="1800" alt="Dune at dusk, Dubai desert" data-cr="Photo Marios Gkortsilas // Unsplash" fetchpriority="high" decoding="async">
+    <img class="fr" srcset="assets/img/v01-900.webp 900w, assets/img/v01-1800.webp 1800w" sizes="100vw" src="assets/img/v01-1800.webp" width="1800" height="1201" alt="The waterline, sea meeting sand on the Dubai coast" data-cr="Photo Linus Nylund // Unsplash" loading="lazy" decoding="async">
+    <img class="fr" srcset="assets/img/v09-900.webp 900w, assets/img/v09-1800.webp 1800w" sizes="100vw" src="assets/img/v09-1800.webp" width="1800" height="1200" alt="Hatta lake below the Hajar mountains" data-cr="Photo Mubaris Nendukanni // Unsplash" loading="lazy" decoding="async">
+    <img class="fr" srcset="assets/img/v10-900.webp 900w, assets/img/v10-1800.webp 1800w" sizes="100vw" src="assets/img/v10-1800.webp" width="1800" height="1197" alt="Dunes and ghaf trees at Al Qudra" data-cr="Photo m_oros // Unsplash" loading="lazy" decoding="async">
+    <img class="fr" srcset="assets/img/v06-900.webp 900w, assets/img/v06-1800.webp 1800w" sizes="100vw" src="assets/img/v06-1800.webp" width="1800" height="1200" alt="Wind tower at night, Old Dubai" data-cr="Photo Usman Yousaf // Unsplash" loading="lazy" decoding="async">
+  </div>
   <div class="shade"></div>
   <div class="hl">
     <p class="mono kicker">Studio // 24.80°N 55.62°E // <span id="k0">199</span> m</p>
@@ -59,17 +65,26 @@
   <div class="ln"></div>
   <div class="below">
     <p class="sub">Rooted in the Gulf. Built for anywhere.</p>
-    <p class="mono muted">Brand, strategy, social and culture. Senior people only.<br>Dubai // Hamburg // Addis Ababa</p>
+    <p class="mono muted">Brand, strategy, growth, social, build and culture. Senior people only.<br>Dubai // Hamburg // Addis Ababa</p>
   </div>
-  <p class="mono credit">Photo Marios Gkortsilas // Unsplash</p>
+  <div class="fmeta mono"><span id="fno">Frame 01 / 05</span><span id="fsub">Dune at dusk</span><span id="fcr">Photo Marios Gkortsilas // Unsplash</span><span class="fbar"><i id="fbar"></i></span></div>
 </section>
+
+<div class="ticker mono" aria-hidden="true"><div><span>Senior people only</span><span>Rooted in the Gulf</span><span>Built for anywhere</span><span>Dubai // Hamburg // Addis</span><span>Arabic first where it counts</span><span>Nobody junior on your account</span><span>Senior people only</span><span>Rooted in the Gulf</span><span>Built for anywhere</span><span>Dubai // Hamburg // Addis</span><span>Arabic first where it counts</span><span>Nobody junior on your account</span></div></div>
 
 <section id="work" class="work">
   <div class="workhead">
     <p class="mono kicker">What we do</p>
     <p class="punch">Translated is not the same as understood. <span>We put the culture in the brief, then we make the work.</span></p>
   </div>
-  <div id="disc"></div>
+  <div id="disc">
+    <article class="d"><img class="dimg" srcset="assets/img/v11-900.webp 900w, assets/img/v11-1800.webp 1800w" sizes="100vw" src="assets/img/v11-1800.webp" width="1193" height="1800" alt="Lifeguard tower on Jumeirah beach, Dubai" loading="lazy" decoding="async"><p class="desc"><b>Names, identities and the story underneath.</b>Built in the Gulf, sound anywhere.</p><h3 class="word">Brand</h3><div class="refl" aria-hidden="true">Brand</div><i class="ln"></i><p class="mono dcr">Photo Aleksandr Artiushenko // Unsplash</p></article>
+    <article class="d"><img class="dimg" srcset="assets/img/v02-900.webp 900w, assets/img/v02-1800.webp 1800w" sizes="100vw" src="assets/img/v02-1800.webp" width="1800" height="1800" alt="Sand drifting over a desert road outside Dubai, from above" loading="lazy" decoding="async"><p class="desc"><b>Where to play, what to say, who to say it to first.</b>Market entry with the culture already in the plan.</p><h3 class="word">Strategy</h3><div class="refl" aria-hidden="true">Strategy</div><i class="ln"></i><p class="mono dcr">Photo Eslam Tawakol // Unsplash</p></article>
+    <article class="d"><img class="dimg" srcset="assets/img/v07-900.webp 900w, assets/img/v07-1800.webp 1800w" sizes="100vw" src="assets/img/v07-1800.webp" width="1200" height="1800" alt="Street at night in Deira, Dubai" loading="lazy" decoding="async"><p class="desc"><b>Performance, paid media and CRM, judged on revenue.</b>Creative that has to sell, tested in market.</p><h3 class="word">Growth</h3><div class="refl" aria-hidden="true">Growth</div><i class="ln"></i><p class="mono dcr">Photo Mubaris Nendukanni // Unsplash</p></article>
+    <article class="d"><img class="dimg" srcset="assets/img/v03-900.webp 900w, assets/img/v03-1800.webp 1800w" sizes="100vw" src="assets/img/v03-1800.webp" width="1800" height="1200" alt="Abra station on Dubai Creek" loading="lazy" decoding="async"><p class="desc"><b>Always on, in the dialect people actually type.</b>Made by people who live here.</p><h3 class="word">Social</h3><div class="refl" aria-hidden="true">Social</div><i class="ln"></i><p class="mono dcr">Photo Karthik Thoguluva // Unsplash</p></article>
+    <article class="d"><img class="dimg" srcset="assets/img/v04-900.webp 900w, assets/img/v04-1800.webp 1800w" sizes="100vw" src="assets/img/v04-1800.webp" width="1800" height="1200" alt="Dhows moored on Dubai Creek" loading="lazy" decoding="async"><p class="desc"><b>Web, apps and product, engineered in Addis.</b>Built by our sister studio. One team accountable.</p><h3 class="word">Build</h3><div class="refl" aria-hidden="true">Build</div><i class="ln"></i><p class="mono dcr">Photo Nick Fewings // Unsplash</p></article>
+    <article class="d"><img class="dimg" srcset="assets/img/v05-900.webp 900w, assets/img/v05-1800.webp 1800w" sizes="100vw" src="assets/img/v05-1800.webp" width="1440" height="1800" alt="Wind tower and calligraphy mural in Al Fahidi, Dubai" loading="lazy" decoding="async"><p class="desc"><b>Ramadan rhythm, majlis manners, the unwritten rules.</b>We write them down before you launch.</p><h3 class="word">Culture</h3><div class="refl" aria-hidden="true">Culture</div><i class="ln"></i><p class="mono dcr">Photo Rushikesh Patil // Unsplash</p></article>
+  </div>
   <div class="seat">
     <p class="mono kicker">And a senior seat</p>
     <p class="seatline">Fractional CMO. A peer at your table, <span>not an agency on the call.</span></p>
@@ -77,12 +92,65 @@
   </div>
 </section>
 
+<section id="machine" class="machine" aria-label="The brief translator">
+  <div class="in">
+    <p class="mono kicker tide">The machine // brief in, Gulf out</p>
+    <h2 class="mh">Run your brief through the Gulf.</h2>
+    <p class="lead muted">Pick a line from a real-world brief. Watch what lands, and what we would write instead.</p>
+  </div>
+  <div class="mgrid">
+    <ul class="mlist" id="mlist" role="tablist" aria-label="Brief lines">
+      <li><button type="button" role="tab" aria-selected="true" data-i="0" data-hear="They have never lived a Ramadan here." data-brief="Launch around iftar and the late nights. Generosity and family first. Save the party for Eid." data-loss="78"><span class="mono">01</span>Launch in Ramadan with a big party moment.</button></li>
+      <li><button type="button" role="tab" aria-selected="false" data-i="1" data-hear="Nobody made this for us." data-brief="Keep the idea. Recast it, rewrite it in Gulf Arabic, reshoot it in Gulf cities." data-loss="64"><span class="mono">02</span>Run the European campaign. Just translate it.</button></li>
+      <li><button type="button" role="tab" aria-selected="false" data-i="2" data-hear="They would risk the brand for a like." data-brief="Push the craft, not the red lines. Bold pictures, respectful values." data-loss="71"><span class="mono">03</span>Be edgy. Push every boundary.</button></li>
+      <li><button type="button" role="tab" aria-selected="false" data-i="3" data-hear="Cheap, and probably not for me." data-brief="Lead with status, service and hospitality. The offer comes second." data-loss="58"><span class="mono">04</span>Lead with price. Discount everything.</button></li>
+      <li><button type="button" role="tab" aria-selected="false" data-i="4" data-hear="This is for expats." data-brief="Arabic first where it counts, English where it is natural, Khaleeji in social." data-loss="49"><span class="mono">05</span>English only. Everyone speaks it.</button></li>
+      <li><button type="button" role="tab" aria-selected="false" data-i="5" data-hear="Addis Ababa is not Dubai." data-brief="Same brand, new ground truth. Studio 2355 rewrites it on the ground in Addis." data-loss="66"><span class="mono">06</span>Take the Dubai playbook straight to Addis.</button></li>
+    </ul>
+    <div class="mpanel" id="mpanel" aria-live="polite">
+      <div class="mrow"><span class="mono ml">01 // You wrote</span><p class="mt" id="m1">Launch in Ramadan with a big party moment.</p></div>
+      <div class="mrow"><span class="mono ml sig">02 // What lands</span><p class="mt dim2" id="m2">They have never lived a Ramadan here.</p></div>
+      <canvas id="mwave" aria-hidden="true"></canvas>
+      <div class="mrow"><span class="mono ml tide">03 // We brief</span><p class="mt" id="m3">Launch around iftar and the late nights. Generosity and family first. Save the party for Eid.</p></div>
+      <div class="mfoot mono"><span>Lost in translation</span><b id="mloss">0%</b><span class="mmeter"><i id="mbar"></i></span><button type="button" class="mnext mono" id="mnext">Next brief →</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="strip" aria-label="Dunes to water, photo strip">
+  <div class="shead"><p class="mono kicker">Field notes // drag the coast</p><p class="mono muted">12 frames, dunes to water</p></div>
+  <div class="srail" id="srail"><div class="strack" id="strack">
+      <figure class="sf"><img src="assets/img/v12-900.webp" width="1198" height="1800" alt="Dune at dusk, Dubai" loading="lazy" decoding="async" draggable="false"><figcaption class="mono"><b>01 // Desert</b><span>Photo Marios Gkortsilas // Unsplash</span></figcaption></figure>
+      <figure class="sf"><img src="assets/img/v10-900.webp" width="1800" height="1197" alt="Dunes and ghaf, Al Qudra, Dubai" loading="lazy" decoding="async" draggable="false"><figcaption class="mono"><b>02 // Al Qudra</b><span>Photo m_oros // Unsplash</span></figcaption></figure>
+      <figure class="sf"><img src="assets/img/v02-900.webp" width="1800" height="1800" alt="Sand over road, Dubai" loading="lazy" decoding="async" draggable="false"><figcaption class="mono"><b>03 // Desert road</b><span>Photo Eslam Tawakol // Unsplash</span></figcaption></figure>
+      <figure class="sf"><img src="assets/img/v09-900.webp" width="1800" height="1200" alt="Hatta lake, Dubai" loading="lazy" decoding="async" draggable="false"><figcaption class="mono"><b>04 // Hatta</b><span>Photo Mubaris Nendukanni // Unsplash</span></figcaption></figure>
+      <figure class="sf"><img src="assets/img/v05-900.webp" width="1440" height="1800" alt="Wind tower, Al Fahidi, Dubai" loading="lazy" decoding="async" draggable="false"><figcaption class="mono"><b>05 // Al Fahidi</b><span>Photo Rushikesh Patil // Unsplash</span></figcaption></figure>
+      <figure class="sf"><img src="assets/img/v06-900.webp" width="1800" height="1200" alt="Wind tower at night, Dubai" loading="lazy" decoding="async" draggable="false"><figcaption class="mono"><b>06 // Old Dubai</b><span>Photo Usman Yousaf // Unsplash</span></figcaption></figure>
+      <figure class="sf"><img src="assets/img/v07-900.webp" width="1200" height="1800" alt="Street at night, Deira, Dubai" loading="lazy" decoding="async" draggable="false"><figcaption class="mono"><b>07 // Deira</b><span>Photo Mubaris Nendukanni // Unsplash</span></figcaption></figure>
+      <figure class="sf"><img src="assets/img/v08-900.webp" width="1800" height="1200" alt="Dallah pots, Dubai" loading="lazy" decoding="async" draggable="false"><figcaption class="mono"><b>08 // Coffee</b><span>Photo yaz00ne alani // Unsplash</span></figcaption></figure>
+      <figure class="sf"><img src="assets/img/v04-900.webp" width="1800" height="1200" alt="Dhows on the Creek, Dubai" loading="lazy" decoding="async" draggable="false"><figcaption class="mono"><b>09 // The Creek</b><span>Photo Nick Fewings // Unsplash</span></figcaption></figure>
+      <figure class="sf"><img src="assets/img/v03-900.webp" width="1800" height="1200" alt="Abra station, Dubai" loading="lazy" decoding="async" draggable="false"><figcaption class="mono"><b>10 // Abra</b><span>Photo Karthik Thoguluva // Unsplash</span></figcaption></figure>
+      <figure class="sf"><img src="assets/img/v11-900.webp" width="1193" height="1800" alt="Lifeguard tower, Jumeirah, Dubai" loading="lazy" decoding="async" draggable="false"><figcaption class="mono"><b>11 // Jumeirah</b><span>Photo Aleksandr Artiushenko // Unsplash</span></figcaption></figure>
+      <figure class="sf"><img src="assets/img/v01-900.webp" width="1800" height="1201" alt="The waterline, Dubai" loading="lazy" decoding="async" draggable="false"><figcaption class="mono"><b>12 // 0 m</b><span>Photo Linus Nylund // Unsplash</span></figcaption></figure>
+    </div></div>
+</section>
+
 <section id="notes" class="notes" aria-label="Where we work">
   <div class="nhead">
     <p class="mono kicker">Field notes // dunes to water</p>
     <h2>Where we work.</h2>
   </div>
-  <ol class="plist" id="plist"></ol>
+  <ol class="plist" id="plist">
+    <li data-i="0" tabindex="0"><span class="pm mono">01</span><span class="pn">Desert road</span><span class="pe mono"><b>133</b> m</span><span class="pc mono">24.95°N 55.55°E</span><img src="assets/img/v02-900.webp" width="1800" height="1800" alt="Sand over road, Desert road, Dubai" loading="lazy" decoding="async"><i class="pl"></i></li>
+    <li data-i="1" tabindex="0"><span class="pm mono">02</span><span class="pn">Al Qudra</span><span class="pe mono"><b>98</b> m</span><span class="pc mono">24.83°N 55.37°E</span><img src="assets/img/v10-900.webp" width="1800" height="1197" alt="Dunes and ghaf, Al Qudra, Dubai" loading="lazy" decoding="async"><i class="pl"></i></li>
+    <li data-i="2" tabindex="0"><span class="pm mono">03</span><span class="pn">Al Fahidi</span><span class="pe mono"><b>10</b> m</span><span class="pc mono">25.26°N 55.30°E</span><img src="assets/img/v05-900.webp" width="1440" height="1800" alt="Wind tower, Al Fahidi, Dubai" loading="lazy" decoding="async"><i class="pl"></i></li>
+    <li data-i="3" tabindex="0"><span class="pm mono">04</span><span class="pn">The Creek</span><span class="pe mono"><b>6</b> m</span><span class="pc mono">25.26°N 55.31°E</span><img src="assets/img/v04-900.webp" width="1800" height="1200" alt="Dubai Creek, The Creek, Dubai" loading="lazy" decoding="async"><i class="pl"></i></li>
+    <li data-i="4" tabindex="0"><span class="pm mono">05</span><span class="pn">Deira</span><span class="pe mono"><b>5</b> m</span><span class="pc mono">25.29°N 55.33°E</span><img src="assets/img/v07-900.webp" width="1200" height="1800" alt="Street at night, Deira, Dubai" loading="lazy" decoding="async"><i class="pl"></i></li>
+    <li data-i="5" tabindex="0"><span class="pm mono">06</span><span class="pn">Coffee</span><span class="pe mono"><b>5</b> m</span><span class="pc mono">25.27°N 55.30°E</span><img src="assets/img/v08-900.webp" width="1800" height="1200" alt="Dallah, Coffee, Dubai" loading="lazy" decoding="async"><i class="pl"></i></li>
+    <li data-i="6" tabindex="0"><span class="pm mono">07</span><span class="pn">Abra</span><span class="pe mono"><b>2</b> m</span><span class="pc mono">25.26°N 55.30°E</span><img src="assets/img/v03-900.webp" width="1800" height="1200" alt="Abra station, Abra, Dubai" loading="lazy" decoding="async"><i class="pl"></i></li>
+    <li data-i="7" tabindex="0"><span class="pm mono">08</span><span class="pn">Jumeirah</span><span class="pe mono"><b>1</b> m</span><span class="pc mono">25.21°N 55.24°E</span><img src="assets/img/v11-900.webp" width="1193" height="1800" alt="Lifeguard tower, Jumeirah, Dubai" loading="lazy" decoding="async"><i class="pl"></i></li>
+    <li data-i="8" tabindex="0"><span class="pm mono">09</span><span class="pn">The water</span><span class="pe mono"><b>0</b> m</span><span class="pc mono">25.08°N 55.13°E</span><img src="assets/img/v01-900.webp" width="1800" height="1201" alt="Waterline, The water, Dubai" loading="lazy" decoding="async"><i class="pl"></i></li>
+  </ol>
   <figure class="follow" id="follow" aria-hidden="true"><div class="fimg" id="fimg"></div><figcaption class="mono" id="fcap"></figcaption></figure>
   <p class="mono muted cap">Real ground, real metres. Frames are Unsplash stand-ins until our own shoot.</p>
 </section>
@@ -108,6 +176,9 @@
 </section>
 
 <section class="sister" aria-label="Our sister studio">
+  <div class="sup" aria-hidden="true"><img src="assets/img/a01-1800.webp" srcset="assets/img/a01-900.webp 900w, assets/img/a01-1800.webp 1800w" sizes="100vw" width="1400" height="868" alt="Highland road above Addis Ababa" loading="lazy"></div>
+  <div class="sdn" aria-hidden="true"></div>
+  <p class="mono credit scr">Addis highlands // Photo Clay Knight // Unsplash</p>
   <div class="upl"></div>
   <div class="dim" aria-hidden="true"><i></i><span class="mono">2,355 m</span><i></i></div>
   <div class="dnl"></div>
@@ -130,14 +201,20 @@
       <p class="mono muted">Brands Robert Bock has worked on in his career. Not Vernacular clients.</p>
     </div>
   </div>
-  <div class="cgrid" id="cgrid"></div>
+  <div class="cgrid" id="cgrid">
+    <article class="city"><canvas id="cm0" aria-label="Contour map of Dubai"></canvas><div class="cbody"><p class="mono kicker">25.20°N 55.27°E // 5 m</p><h3>Dubai</h3><p class="role">Creative hub</p><p>Creative direction, social and digital, the client side. Where the work is pitched, shaped and launched.</p><p class="mono clock"><span>Local time</span><b id="ck0">--:--</b></p></div></article>
+    <article class="city"><canvas id="cm1" aria-label="Contour map of Addis Ababa"></canvas><div class="cbody"><p class="mono kicker">9.03°N 38.74°E // 2,355 m</p><h3>Addis Ababa</h3><p class="role">Delivery engine</p><p>Production, web and engineering, design at scale. Home of Studio 2355, our sister studio.</p><p class="mono clock"><span>Local time</span><b id="ck1">--:--</b></p></div></article>
+    <article class="city"><canvas id="cm2" aria-label="Contour map of Hamburg"></canvas><div class="cbody"><p class="mono kicker">53.55°N 9.99°E // 6 m</p><h3>Hamburg</h3><p class="role">Strategic backbone</p><p>Strategy, research and planning. European rigour on every brief, before a single pixel moves.</p><p class="mono clock"><span>Local time</span><b id="ck2">--:--</b></p></div></article>
+  </div>
   <div class="in bench">
     <div class="bench-h"><div><p class="mono kicker">The bench</p><h3><span id="benchN">20+</span> senior specialists, on call.</h3></div><p>Called in when a brief needs them, sized to the job, released when it ships. One team stays accountable for the result.</p></div>
-    <div class="bench-g" id="bench" aria-label="Disciplines on the bench"></div>
+    <div class="bench-g" id="bench" aria-label="Disciplines on the bench"><div><b>Film and photography</b><span class="mono">On call</span></div><div><b>Motion and 3D</b><span class="mono">On call</span></div><div><b>Naming and copy</b><span class="mono">On call</span></div><div><b>Strategy and research</b><span class="mono">On call</span></div><div><b>Product and UX</b><span class="mono">On call</span></div><div><b>Front-end engineering</b><span class="mono">On call</span></div><div><b>Back end and data</b><span class="mono">On call</span></div><div><b>Sound and music</b><span class="mono">On call</span></div><div><b>Illustration</b><span class="mono">On call</span></div><div><b>Type design</b><span class="mono">On call</span></div><div><b>Arabic and localisation</b><span class="mono">On call</span></div><div><b>Print and production</b><span class="mono">On call</span></div><div><b>Objects and packaging</b><span class="mono">On call</span></div><div><b>Spatial and retail</b><span class="mono">On call</span></div><div><b>PR and culture</b><span class="mono">On call</span></div><div><b>Government relations</b><span class="mono">On call</span></div><div><b>Performance media</b><span class="mono">On call</span></div><div><b>CRM and lifecycle</b><span class="mono">On call</span></div><div><b>Editorial and content</b><span class="mono">On call</span></div><div><b>AI pipelines</b><span class="mono">On call</span></div><div><b>Events and activation</b><span class="mono">On call</span></div><div><b>Interiors</b><span class="mono">On call</span></div><div><b>Board and investor decks</b><span class="mono">On call</span></div><div><b>Executive search</b><span class="mono">On call</span></div></div>
   </div>
 </section>
 
 <section id="coffee" class="coffee">
+  <img class="cbgimg" srcset="assets/img/v08-900.webp 900w, assets/img/v08-1800.webp 1800w" sizes="100vw" src="assets/img/v08-1800.webp" width="1800" height="1200" alt="Dallah coffee pots" loading="lazy">
+  <p class="mono credit ccr">Dallah // Photo yaz00ne alani // Unsplash</p>
   <div class="in">
     <p class="mono kicker tide">0 m // you made it to the water</p>
     <h2 class="cof">Coffee?</h2>
@@ -158,6 +235,6 @@
   </div>
 </footer>
 
-<script src="js/site.js?v=6"></script>
+<script src="js/site.js?v=7"></script>
 </body>
 </html>
