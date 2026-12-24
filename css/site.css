@@ -275,5 +275,12 @@ footer{padding:40px clamp(16px,4vw,48px);padding-right:calc(var(--rail) + 16px);
 .sf figcaption b,.sf figcaption span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sup img{filter:brightness(.92) saturate(1.05)}
 .sup::after{background:linear-gradient(transparent 55%,#12121299)}
-@media(max-width:760px){.fmeta{top:84px;bottom:auto}.d .desc{position:relative}.uplink{flex-wrap:wrap;gap:4px 14px}}
+@media(max-width:760px){.fmeta{top:84px;bottom:auto}.d .desc{position:relative;right:auto;top:auto}.uplink{flex-wrap:wrap;gap:4px 14px}}
 @media(max-width:700px){.dimg{filter:grayscale(.4) brightness(.3)}}
+
+/* links to the inner pages */
+.more{text-decoration:underline;text-decoration-color:var(--tide);text-decoration-thickness:2px;text-underline-offset:4px}
+.more:hover{color:var(--tide)}
+.ftn{display:flex;flex-wrap:wrap;gap:0 22px;margin:10px 0}
+.ftn a{padding:10px 0;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.ftn a:hover{color:var(--tide)}
