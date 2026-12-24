@@ -3,6 +3,8 @@ const C={carbon:'#121212',chalk:'#F1EFE8',tide:'#14C2B0',deep:'#0A3440',abyss:'#
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 let D=null;
+const WALK=[199.3,202.1,209.4,221.4,221.9,218.3,208.0,204.1,203.1,198.3,192.3,188.8,185.9,184.2,184.0,183.3,183.6,185.3,190.9,188.5,182.6,175.9,175.3,178.9,182.2,184.0,184.0,180.4,174.0,169.1,165.1,162.5,160.3,160.3,160.1,159.6,157.3,156.2,155.0,153.8,152.2,150.1,147.9,147.4,150.9,156.0,152.6,143.7,136.6,131.5,129.3,129.3,128.8,127.0,127.3,127.9,127.1,127.9,131.2,136.9,141.7,143.2,139.3,130.8,121.5,117.3,115.7,113.5,112.0,112.7,112.6,110.0,107.8,107.1,105.9,104.0,101.5,100.5,100.3,99.6,96.9,95.1,93.1,89.5,85.3,83.4,80.2,76.0,73.5,72.3,71.1,70.0,70.5,70.4,69.1,70.6,71.0,67.0,62.5,60.2,59.5,59.1,58.0,57.9,56.7,56.0,55.2,57.7,59.0,54.4,50.5,47.5,46.3,45.3,45.8,45.8,45.4,44.8,43.8,42.5,44.0,47.4,42.3,36.7,35.3,34.1,33.7,33.6,32.0,32.3,35.5,37.4,33.1,30.5,27.7,25.6,23.4,23.4,23.9,25.9,26.1,26.1,25.5,24.4,25.2,26.0,22.1,15.0,12.1,10.8,12.4,12.3,11.3,10.5,10.6,12.8,13.4,14.1,13.8,13.0,8.4,4.8,3.3,3.2,1.9,0.3,0,0,3.2,6.7,5.3,0.6,1.8,3.7,3.0,5.0,6.1,5.0,3.6,2.9,1.2,0,0,1.1,3.0,4.3,3.7,3.1,1.1,0,0,0,0,0,0,0,0,0,0,0,0];
+const PROF=[2648,2864,2846,2859,2869,2818,2894,2755,2706,2679,2646,2675,2693,2714,2747,2685,2579,2431,2276,2280,2570,2651,2849,2732,2474,2117,1588,1370,1655,1589,1479,1486,1398,1231,1031,855,796,691,613,580,569,562,639,713,774,751,710,651,618,578,522,484,452,429,447,439,582,847,792,821,537,335,348,356,367,383,372,622,670,546,464,208,573,493,449,389,394,314,365,438,384,286,476,679,613,606,658,538,554,483,394,313,191,92,31,2,3,5,-6,-19,-32,-18,-97,-212,-74,-34,-38,-29,-11,8,30,46,69,104,142,196,587,594,504,622,816,944,981,1141,1329,1183,1277,1332,1262,1367,1749,2310,2175,1980,2330,2476,2445,2371,2386,2513,2505,2277,2129,2084,1842,1877,1992,1890,1779,1786,2063,1623,1541,1408,1176,1189,1221,1199,1106,1088,1060,1035,1023,1011,998,986,975,971,960,985,1006,984,997,1018,1020,1003,980,965,972,978,976,986,1018,1040,1036,1011,981,963,950,933,917,901,878,855,835,823,817,823,815,808,795,785,777,794,813,829,820,796,780,765,751,737,725,713,701,687,673,657,642,626,618,609,598,587,576,564,553,543,537,525,516,506,496,487,477,467,458,456,448,440,432,424,416,409,401,395,388,381,374,368,359,353,351,348,345,343,339,335,330,326,322,315,311,308,303,300,295,291,286,283,277,271,270,267,263,259,255,251,246,242,238,234,229,226,222,219,215,210,206,204,200,195,191,187,179,179,176,169,164,160,156,152,148,145,143,139,134,131,130,125,119,114,112,110,107,105,103,101,100,97,98,99,99,98,97,98,98,100,100,102,102,101,100,101,102,106,109,111,115,118,122,127,129,133,136,139,141,143,144,144,147,149,149,149,148,147,145,140,134,129,119,112,103,94,81,64,44,24,11,5,4,3,4,4,3,0,0,-2,-2,2,-1,-5,-2,-2,2,6,15,12,12,20,19,13,13,8,-1,-2,-3,-3,-1,3];
 
 /* content */
 const disc=[
@@ -30,12 +32,8 @@ const citiesD=[
   {k:'hamburg',n:'Hamburg',r:'Strategic backbone',d:'Strategy, research and planning. European rigour on every brief, before a single pixel moves.',c:'53.55°N 9.99°E',e:'6 m',tz:'Europe/Berlin',lv:1,step:5,col:'tide'}
 ];
 const BENCH=['Film and photography','Motion and 3D','Naming and copy','Strategy and research','Product and UX','Front-end engineering','Back end and data','Sound and music','Illustration','Type design','Arabic and localisation','Print and production','Objects and packaging','Spatial and retail','PR and culture','Government relations','Performance media','CRM and lifecycle','Editorial and content','AI pipelines','Events and activation','Interiors','Board and investor decks','Executive search'];
-$('disc').innerHTML=disc.map(d=>`<div class="d"><p class="desc"><b>${d[1]}</b>${d[2]}</p><div class="word">${d[0]}</div><div class="refl" aria-hidden="true">${d[0]}</div><i class="ln"></i></div>`).join('');
-$('cgrid').innerHTML=citiesD.map((c,i)=>`<article class="city"><canvas id="cm${i}" aria-label="Contour map of ${c.n}"></canvas><div class="cbody"><p class="mono kicker">${c.c} // ${c.e}</p><h3>${c.n}</h3><p class="role">${c.r}</p><p>${c.d}</p><p class="mono clock"><span>Local time</span><b id="ck${i}">--:--</b></p></div></article>`).join('');
-$('bench').innerHTML=BENCH.map(b=>`<div><b>${b}</b><span class="mono">On call</span></div>`).join('');
 $('benchN').textContent=`${BENCH.length-4}+`;
 {const cells=[...document.querySelectorAll('#bench div')];let on=[];if(!reduce)setInterval(()=>{const r=(Math.random()*cells.length)|0;on.push(r);if(on.length>4){const o=on.shift();cells[o].classList.remove('on');cells[o].lastChild.textContent='On call'}cells[r].classList.add('on');cells[r].lastChild.textContent='On a brief'},700)}
-$('plist').innerHTML=placesD.map((p,i)=>`<li data-i="${i}" tabindex="0"><span class="pm mono">${String(i+1).padStart(2,'0')}</span><span class="pn">${p[0]}</span><span class="pe mono"><b>${p[1]}</b> m</span><span class="pc mono">${p[2]}</span><img src="assets/img/${p[3]}.jpg" alt="${p[4]}, ${p[0]}" loading="lazy"><i class="pl"></i></li>`).join('');
 
 /* kinetic: discipline words slide and breathe with scroll */
 const rowsD=[...document.querySelectorAll('.d')];
@@ -46,6 +44,7 @@ function kin(){
     const dir=i%2?-1:1;
     r.style.setProperty('--x',(reduce?0:p*dir*innerWidth*.18).toFixed(1)+'px');
     r.style.setProperty('--w',(reduce?125:125-Math.abs(p)*55).toFixed(1));
+    r.style.setProperty('--py',(reduce?0:p).toFixed(3));
     r.style.setProperty('--l',(reduce?1:Math.max(0,1-Math.max(0,p)*1.2)).toFixed(3));
   });
 }
@@ -58,9 +57,9 @@ function corrGo(){
   const r=corrS.getBoundingClientRect(),span=corrS.offsetHeight-innerHeight;
   const p=Math.max(0,Math.min(1,-r.top/span/.92));
   if(Math.abs(p-cp)<.002)return;cp=p;
-  if(D)corridor($('corr'),D.profile,p);
+  corridor($('corr'),PROF,p);
   $('rkm').textContent=Math.round(p*2500).toLocaleString('en');
-  const prof=D?D.profile:[2355];const v=prof[Math.min(prof.length-1,Math.round(p*(prof.length-1)))];
+  const prof=PROF;const v=prof[Math.min(prof.length-1,Math.round(p*(prof.length-1)))];
   $('ralt').textContent=p>.985?'0':Math.round(p<.03?2355:Math.max(0,v)).toLocaleString('en');
   $('rover').textContent=places.filter(q=>p>=q[0]).pop()[1];
   let last=null;claims.forEach(c=>{const on=p>=+c.dataset.at;c.classList.toggle('on',on);c.classList.remove('last');if(on)last=c});if(last)last.classList.add('last');
@@ -72,9 +71,7 @@ const K=6,TOP=230,tape=$('tape');
 let tk='';for(let m=TOP;m>=-20;m-=2){const y=(TOP-m)*K;tk+=m%10===0?`<div class="m" style="top:${y}px"></div><span style="top:${y}px">${m}</span>`:`<div class="s" style="top:${y}px"></div>`}
 tape.innerHTML=tk;
 function elevAt(p){
-  const t=Math.min(1,p)*0.8;
-  if(!D)return 204*(1-p);
-  return Math.max(0,sample(D.dubai,24.80+(25.30-24.80)*t,55.62+(55.08-55.62)*t));
+    const f=Math.min(1,p)*200,i=Math.min(199,Math.floor(f));return WALK[i]+(WALK[i+1]-WALK[i])*(f-i);
 }
 function gauge(){
   const h=document.documentElement,max=h.scrollHeight-innerHeight,p=max>0?scrollY/max:0;
@@ -146,10 +143,12 @@ function corridor(cv,arr,p=1){
   x.fillStyle=C.chalk;x.fillRect(lx,ly,tw,24);x.fillStyle=C.carbon;x.fillText(t,lx+7,ly+17);
 }
 function drawCities(){citiesD.forEach((c,i)=>{const g=D[c.k];if(g)plan($('cm'+i),g,0,{lv:c.lv,step:c.step,col:C[c.col],lw:2})})}
-function drawAll(){if(!D)return;cp=-1;corrGo();drawCities()}
+function drawAll(){cp=-1;corrGo();if(D)drawCities()}
 
 const ro=new ResizeObserver(()=>drawAll());
-fetch('assets/data/gulf.json').then(r=>r.json()).then(j=>{D=j;$('k0').textContent=Math.round(elevAt(0));drawAll();gauge();ro.observe(document.body)});
+ro.observe(document.body);
+/* city contours: load the ground only when the cities come near */
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();fetch('assets/data/cities.json').then(r=>r.json()).then(j=>{D=j;drawCities()})},{rootMargin:'1200px 0px'}).observe($('crew'));
 document.fonts&&document.fonts.ready.then(()=>drawAll());
 
 /* sister: lines draw in */
@@ -160,7 +159,7 @@ const fol=$('follow'),fimg=$('fimg'),fcap=$('fcap'),pl=$('plist');
 const hover=matchMedia('(hover:hover) and (pointer:fine)').matches;
 let fx=0,fy=0,tx2=0,ty2=0,cur=-1,fr=0;
 function pick(i){if(i===cur)return;cur=i;const p=placesD[i];
-  const im=new Image();im.src=`assets/img/${p[3]}.jpg`;im.alt='';fimg.appendChild(im);requestAnimationFrame(()=>im.classList.add('in'));
+  const im=new Image();im.src=`assets/img/${p[3]}-900.webp`;im.alt='';fimg.appendChild(im);requestAnimationFrame(()=>im.classList.add('in'));
   while(fimg.children.length>2)fimg.firstChild.remove();
   fcap.textContent=`${p[4]} // ${p[5]} // Unsplash`;
   pl.querySelectorAll('li').forEach(li=>li.classList.toggle('on',+li.dataset.i===i));fol.classList.add('on');pl.classList.add('act')}
@@ -177,6 +176,48 @@ if(hover){
 /* city clocks */
 function clocks(){const d=new Date();citiesD.forEach((c,i)=>{$('ck'+i).textContent=d.toLocaleTimeString('en-GB',{timeZone:c.tz,hour:'2-digit',minute:'2-digit',second:'2-digit'})})}
 clocks();setInterval(clocks,1000);
+
+/* hero: frames crossfade, slow push in */
+{const fr=[...document.querySelectorAll('#frames img')],no=$('fno'),sub=$('fsub'),cr=$('fcr'),bar=$('fbar');let i=0,t=null,heroOn=true;
+ const go=k=>{fr[i].classList.remove('on');i=(k+fr.length)%fr.length;const f=fr[i];f.loading='eager';f.classList.add('on');no.textContent=`Frame ${String(i+1).padStart(2,'0')} / ${String(fr.length).padStart(2,'0')}`;sub.textContent=f.alt.split(',')[0];cr.textContent=f.dataset.cr;bar.style.animation='none';bar.offsetWidth;bar.style.animation=''};
+ const run=()=>{clearInterval(t);if(!reduce&&heroOn)t=setInterval(()=>go(i+1),6000)};
+ new IntersectionObserver(es=>{heroOn=es[0].isIntersecting;$('home').classList.toggle('paused',!heroOn);run()}).observe($('home'));
+ sub.textContent=fr[0].alt.split(',')[0];if(reduce)bar.style.animation='none';
+ setTimeout(()=>fr.forEach(f=>f.loading='eager'),2500)}
+
+/* the machine: brief in, Gulf out */
+{const btns=[...document.querySelectorAll('#mlist button')],m1=$('m1'),m2=$('m2'),m3=$('m3'),loss=$('mloss'),bar=$('mbar'),cv=$('mwave'),pn=$('mpanel');
+ const G='ABCDEFGHIJKLMNOPQRSTUVWXYZ/\\_=+<>';let cur=0,auto=true,seen=false,timers=[],amp=0,ampT=0,raf=0,lossV=0;
+ const later=(f,ms)=>timers.push(setTimeout(f,ms));
+ function scr(el,txt,dur){if(reduce){el.textContent=txt;return}const t0=performance.now();const tick=now=>{const k=Math.min(1,(now-t0)/dur),n=Math.floor(txt.length*k);let o=txt.slice(0,n);for(let j=n;j<Math.min(txt.length,n+14);j++)o+=txt[j]===' '?' ':G[(Math.random()*G.length)|0];el.textContent=o;if(k<1)requestAnimationFrame(tick);else el.textContent=txt};requestAnimationFrame(tick)}
+ function count(to,dur){const from=lossV,t0=performance.now();const tick=now=>{const k=Math.min(1,(now-t0)/dur),v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));lossV=v;loss.textContent=v+'%';bar.style.width=v+'%';bar.classList.toggle('ok',to<10);if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+ function wave(){const[x,W,H]=fit(cv);x.clearRect(0,0,W,H);amp+=(ampT-amp)*.06;const mid=H/2,now=performance.now()/1000;
+   x.strokeStyle=amp>.2?'rgba(241,239,232,.85)':C.tide;x.lineWidth=2;x.beginPath();
+   for(let px=0;px<=W;px+=3){const n=Math.sin(px*.021+now*3)*.5+Math.sin(px*.067-now*5.3)*.3+Math.sin(px*.13+now*8)*.2;const y=mid+n*amp*H*.42+Math.sin(px*.012+now*1.2)*2;px?x.lineTo(px,y):x.moveTo(px,y)}x.stroke();
+   x.fillStyle='#ffffff14';x.fillRect(0,mid,W,1);raf=seen?requestAnimationFrame(wave):0}
+ function sel(i,user){timers.forEach(clearTimeout);timers=[];if(user)auto=false;cur=i;const b=btns[i];
+   btns.forEach(x=>{x.setAttribute('aria-selected',x===b?'true':'false');x.classList.toggle('on',x===b)});
+   pn.classList.remove('s2','s3');pn.classList.add('s1');m2.textContent='';m3.textContent='';
+   scr(m1,b.textContent.slice(2).trim(),450);ampT=.15;count(0,300);
+   later(()=>{pn.classList.add('s2');scr(m2,b.dataset.hear,650);ampT=1;count(+b.dataset.loss,900)},650);
+   later(()=>{pn.classList.add('s3');scr(m3,b.dataset.brief,1100);ampT=.04;count(3,1300)},2300);
+   later(()=>{if(auto&&seen)sel((cur+1)%btns.length)},8200)}
+ btns.forEach((b,i)=>b.addEventListener('click',()=>sel(i,true)));
+ $('mnext').addEventListener('click',()=>sel((cur+1)%btns.length,true));
+ new IntersectionObserver(es=>{const was=seen;seen=es[0].isIntersecting;if(seen&&!raf)raf=requestAnimationFrame(wave);if(seen&&!was)sel(cur);if(!seen){timers.forEach(clearTimeout);timers=[]}},{threshold:.35}).observe($('machine'));
+ btns[0].classList.add('on')}
+
+/* strip: drifts on its own, drag to scrub */
+{const rail=$('srail'),tr=$('strack');tr.insertAdjacentHTML('beforeend',tr.innerHTML.replace(/<img /g,'<img aria-hidden="true" ').replace(/<figure class="sf"/g,'<figure class="sf" aria-hidden="true"'));
+ let x=0,v=reduce?0:-.45,drag=false,lx=0,vel=0,half=0,on=false,hov=false,r=0;
+ const measure=()=>half=tr.scrollWidth/2;measure();addEventListener('resize',measure);
+ const step=()=>{if(!drag){x+=hov?vel*.92:v+vel;vel*=.94}if(half){if(x<-half)x+=half;if(x>0)x-=half}tr.style.transform=`translate3d(${x}px,0,0)`;r=on?requestAnimationFrame(step):0};
+ new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on&&!r){measure();r=requestAnimationFrame(step)}}).observe(rail);
+ rail.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;vel=0;rail.setPointerCapture(e.pointerId);rail.classList.add('grab')});
+ rail.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-lx;lx=e.clientX;x+=d;vel=d});
+ const up=()=>{drag=false;rail.classList.remove('grab')};rail.addEventListener('pointerup',up);rail.addEventListener('pointercancel',up);
+ rail.addEventListener('mouseenter',()=>hov=true);rail.addEventListener('mouseleave',()=>hov=false);
+ rail.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();x-=e.deltaX}},{passive:false})}
 
 /* scroll loop */
 let tk2=false;
